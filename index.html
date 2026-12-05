@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Happy Birthday Talha ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- MUSIC TOGGLE -->
+  <button type="button" class="music-btn" id="music-btn" onclick="toggleMusic()" aria-label="Toggle Music">🎵</button>
+
+  <!-- PASSCODE -->
+  <section id="passcode-screen" class="screen active" aria-label="Passcode Screen">
+    <div class="lock-icon">🔐💗</div>
+    <h1 class="passcode-title">ENTER PASSCODE</h1>
+    <p class="passcode-hint">Something special is waiting for you (Hint: 1234)</p>
+    <div class="dots" role="status" aria-live="polite">
+      <div class="dot" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+      <div class="dot" id="d4"></div>
+    </div>
+    <div class="keypad">
+      <button type="button" class="key" onclick="press(1)">1</button>
+      <button type="button" class="key" onclick="press(2)">2</button>
+      <button type="button" class="key" onclick="press(3)">3</button>
+      <button type="button" class="key" onclick="press(4)">4</button>
+      <button type="button" class="key" onclick="press(5)">5</button>
+      <button type="button" class="key" onclick="press(6)">6</button>
+      <button type="button" class="key" onclick="press(7)">7</button>
+      <button type="button" class="key" onclick="press(8)">8</button>
+      <button type="button" class="key" onclick="press(9)">9</button>
+      <button type="button" class="key clear" onclick="backspace()" aria-label="Backspace">⌫</button>
+      <button type="button" class="key" onclick="press(0)">0</button>
+      <button type="button" class="key clear" onclick="clearCode()" aria-label="Clear">C</button>
+    </div>
+  </section>
+
+  <!-- WELCOME -->
+  <section id="welcome-screen" class="screen" aria-label="Welcome Screen">
+    <div class="hearts" id="hearts1"></div>
+    <p class="welcome-title">Happy Birthday</p>
+    <h2 class="welcome-name">Talha 💖</h2>
+    <div class="cute-bears">🐻🎂🐼</div>
+    <p class="excited-text">Are you excited for what's next?</p>
+    <button type="button" class="btn" onclick="goTo('balloons-screen')">Yes 💕</button>
+  </section>
+
+  <!-- BALLOONS -->
+  <section id="balloons-screen" class="screen" aria-label="Balloons Screen">
+    <button type="button" class="back-btn" onclick="goTo('welcome-screen')" aria-label="Back">←</button>
+    <h2 class="section-title">Pop all 4 balloons</h2>
+    <div class="progress" id="balloon-progress">0 / 4</div>
+    <div class="balloon-area">
+      <button type="button" class="balloon" onclick="popBalloon(this, 0)" aria-label="Balloon 1">🎈</button>
+      <button type="button" class="balloon" onclick="popBalloon(this, 1)" aria-label="Balloon 2">🎈</button>
+      <button type="button" class="balloon" onclick="popBalloon(this, 2)" aria-label="Balloon 3">🎈</button>
+      <button type="button" class="balloon" onclick="popBalloon(this, 3)" aria-label="Balloon 4">🎈</button>
+    </div>
+    <div id="balloon-reveal" class="balloon-reveal" aria-live="polite"></div>
+    <button type="button" class="btn" id="balloon-next" style="display:none; margin-top:18px;" onclick="goTo('candle-screen')">Continue →</button>
+  </section>
+
+  <!-- CANDLE -->
+  <section id="candle-screen" class="screen" aria-label="Birthday Cake Screen">
+    <button type="button" class="back-btn" onclick="goTo('balloons-screen')" aria-label="Back">←</button>
+    <h2 class="candle-text">Blow the candle, Talha</h2>
+    <div class="cake-emoji" id="cake">🎂</div>
+    <p class="wish-text" id="wish-text">Close your eyes &amp; make a wish ✨</p>
+    <div class="candle-actions">
+      <button type="button" class="btn" id="mic-blow-btn" onclick="startMicBlow()">Use Mic 🎤</button>
+      <button type="button" class="btn btn-secondary" id="blow-btn" onclick="blowCandle()">Tap to Blow 💨</button>
+    </div>
+    <p class="mic-status" id="mic-status"></p>
+    <button type="button" class="btn" id="candle-next" style="display:none; margin-top:14px;" onclick="goTo('bouquet-screen')">Continue →</button>
+  </section>
+
+  <!-- BOUQUET -->
+  <section id="bouquet-screen" class="screen" aria-label="Bouquet Screen">
+    <button type="button" class="back-btn" onclick="goTo('candle-screen')" aria-label="Back">←</button>
+    <h2 class="bouquet-heading">Your Rose Bouquet 🌹</h2>
+    <div class="bouquet-wrap">
+      <div class="float-msg">Forever mine 😭 ♾️</div>
+      <div class="float-msg">My Whole Heart 😭🫂🫀</div>
+      <div class="float-msg">My Winter Love 🌝❤️</div>
+      <div class="float-msg">Always my Mr. GG 🥹</div>
+      <div class="float-msg">Lucky me, I have you 🥹❤️🫂</div>
+      <div class="float-msg">I choose you, every single time 😭❤️🧿🦢</div>
+      <div class="bouquet-center">🌹💐🌹</div>
+    </div>
+    <button type="button" class="btn" style="margin-top:10px;" onclick="goTo('photos-screen')">Continue →</button>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="photos-screen" class="screen" aria-label="Sweet Moments Screen">
+    <button type="button" class="back-btn" onclick="goTo('bouquet-screen')" aria-label="Back">←</button>
+    <h2 class="section-title">Some Sweet Moments</h2>
+    <p class="photo-hint">(Tap or swipe the card)</p>
+
+    <div class="photo-card" id="photo-card" onclick="nextPhoto()">
+      <img id="photo-img" src="https://placehold.co/400x480/ffe4ec/c45c7a?text=Moment+1+%E2%9D%A4%EF%B8%8F" alt="Sweet Moment 1">
+      <div class="photo-caption" id="photo-caption">Every moment with you is magic ✨</div>
+    </div>
+
+    <div class="photo-nav" id="photo-dots">
+      <span class="photo-dot active"></span>
+      <span class="photo-dot"></span>
+      <span class="photo-dot"></span>
+    </div>
+
+    <button type="button" class="btn" style="margin-top:18px;" onclick="goTo('scratch-screen')">Continue →</button>
+  </section>
+
+  <!-- SCRATCH CARD -->
+  <section id="scratch-screen" class="screen" aria-label="Scratch Card Surprise">
+    <button type="button" class="back-btn" onclick="goTo('photos-screen')" aria-label="Back">←</button>
+    <h2 class="section-title">Scratch Your Birthday Coupon 🎟️</h2>
+    <p class="photo-hint">(Rub with your finger or mouse)</p>
+
+    <div class="scratch-container">
+      <div class="scratch-prize">
+        <div class="prize-badge">SPECIAL PASS ✨</div>
+        <div class="prize-title">1 Unlimited Hug &amp; Favorite Treat 🍰🫂</div>
+        <p class="prize-sub">Redeemable anytime with me 💖</p>
+      </div>
+      <canvas id="scratch-canvas" width="280" height="170"></canvas>
+    </div>
+
+    <button type="button" class="btn" style="margin-top:20px;" onclick="goTo('openwhen-screen')">Continue →</button>
+  </section>
+
+  <!-- OPEN WHEN ENVELOPES -->
+  <section id="openwhen-screen" class="screen" aria-label="Open When Notes">
+    <button type="button" class="back-btn" onclick="goTo('scratch-screen')" aria-label="Back">←</button>
+    <h2 class="section-title">Open When... ✉️</h2>
+    <p class="photo-hint">(Tap any envelope to read)</p>
+
+    <div class="openwhen-grid">
+      <button type="button" class="mini-env" onclick="showOpenWhen('miss')">
+        <span>🥺</span>
+        <small>You miss me</small>
+      </button>
+      <button type="button" class="mini-env" onclick="showOpenWhen('stress')">
+        <span>🫂</span>
+        <small>You're stressed</small>
+      </button>
+      <button type="button" class="mini-env" onclick="showOpenWhen('smile')">
+        <span>😊</span>
+        <small>Need a smile</small>
+      </button>
+    </div>
+
+    <div class="note-popup" id="openwhen-note" style="display:none;"></div>
+
+    <button type="button" class="btn" style="margin-top:20px;" onclick="goTo('letter-screen')">Continue →</button>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter-screen" class="screen" aria-label="Love Letter Screen">
+    <button type="button" class="back-btn" onclick="goTo('openwhen-screen')" aria-label="Back">←</button>
+    <h2 class="section-title" id="letter-prompt">Tap the envelope to open 💌</h2>
+    <button type="button" class="envelope" id="envelope" onclick="openLetter()" aria-label="Open Letter" style="background:none; border:none;">💌</button>
+
+    <article class="letter-box" id="letter-box" style="display:none;">
+      <div class="letter-header">My Dearest Talha ❤️</div>
+      <div id="typewriter-text"></div>
+      <div class="letter-sign" id="letter-sign" style="display:none;">Forever Yours 💖</div>
+    </article>
+
+    <button type="button" class="btn" id="letter-next" style="display:none; margin-top:16px;" onclick="goTo('final-screen')">One Last Thing →</button>
+  </section>
+
+  <!-- FINAL -->
+  <section id="final-screen" class="screen" aria-label="Final Surprise Screen">
+    <button type="button" class="back-btn" onclick="goTo('letter-screen')" aria-label="Back">←</button>
+    <div class="hearts" id="hearts2"></div>
+    <h2 class="final-title">Happy Birthday Once Again! 🎉</h2>
+    <p class="final-sub">Tap the gift box for a special surprise 🎁</p>
+    <button type="button" class="gift-box" onclick="sendKisses(event)" aria-label="Open Gift Surprise" style="background:none; border:none;">🎁</button>
+    <p class="gift-hint">(Keep tapping for unlimited kisses 😘)</p>
+    <button type="button" class="btn btn-secondary" style="margin-top:24px;" onclick="resetExperience()">Replay ↻</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
