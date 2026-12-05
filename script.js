@@ -10,15 +10,15 @@ const BALLOON_WORDS = [
 
 const PHOTOS = [
   {
-    src: "https://placehold.co/400x480/ffe4ec/c45c7a?text=Moment+1+%E2%9D%A4%EF%B8%8F",
+    src: "images/photo1.jpg",
     caption: "Every moment with you is magic ✨"
   },
   {
-    src: "https://placehold.co/400x480/ffd6e4/c45c7a?text=Moment+2+%F0%9F%A5%B0",
+    src: "images/photo2.jpg",
     caption: "My favorite smile in the whole world 🥰"
   },
   {
-    src: "https://placehold.co/400x480/ffc8db/c45c7a?text=Moment+3+%F0%9F%92%96",
+    src: "images/photo3.jpg",
     caption: "Here's to many more birthdays together 🎂"
   }
 ];
